@@ -1,4 +1,4 @@
-/* RepoLens - Tab Renderers and Export */
+/* GitAnatomy - Tab Renderers and Export */
 
 const LANG_COLORS = {
     JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5', Java: '#b07219',
@@ -1223,7 +1223,7 @@ function dictExportCSV() {
 
 // --- Export: SQL DDL ---
 function dictExportSQL() {
-    let ddl = `-- Data Dictionary DDL: ${repoData.meta.name}\n-- Generated from RepoLens analysis\n\n`;
+    let ddl = `-- Data Dictionary DDL: ${repoData.meta.name}\n-- Generated from GitAnatomy analysis\n\n`;
     repoData.dictionary.forEach(t => {
         if (!t.columns.length) return;
         ddl += `CREATE TABLE ${t.name} (\n`;

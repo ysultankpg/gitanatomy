@@ -1,4 +1,4 @@
-/* RepoLens - Core Analyzer Logic */
+/* GitAnatomy - Core Analyzer Logic */
 
 let repoData = {};
 let currentTab = 'overview';
