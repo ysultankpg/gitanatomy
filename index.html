@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RepoLens - GitHub Repository Analyzer</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-section">
+                <span class="logo-icon">&#128269;</span>
+                <h1>RepoLens</h1>
+            </div>
+            <p class="tagline">Paste any GitHub link — get a complete picture of the repository.</p>
+        </header>
+
+        <!-- GitHub Input -->
+        <div class="input-section">
+            <div class="input-row">
+                <input type="text" id="repo-url" placeholder="https://github.com/owner/repo or any GitHub Enterprise URL" class="repo-input">
+                <input type="password" id="gh-token" placeholder="Token (optional for public)" class="token-input">
+                <button class="btn btn-primary btn-lg" onclick="analyzeRepo()" id="fetch-btn">
+                    <span id="fetch-text">Analyze</span>
+                    <span id="fetch-spinner" class="spinner hidden"></span>
+                </button>
+            </div>
+            <p class="input-hint">Works with github.com, GitHub Enterprise, and any corporate GitHub instance. Token needed for private repos.</p>
+        </div>
+
+        <!-- Progress -->
+        <div id="progress-bar" class="progress-bar hidden">
+            <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+            <span id="progress-text" class="progress-text"></span>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div id="tab-nav" class="tab-nav hidden">
+            <button class="tab active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+            <button class="tab" data-tab="structure" onclick="switchTab('structure')">Structure</button>
+            <button class="tab" data-tab="insights" onclick="switchTab('insights')">Code Insights</button>
+            <button class="tab" data-tab="dependencies" onclick="switchTab('dependencies')">Dependencies</button>
+            <button class="tab" data-tab="branches" onclick="switchTab('branches')">Branches &amp; Tags</button>
+            <button class="tab" data-tab="contributors" onclick="switchTab('contributors')">Contributors</button>
+            <button class="tab" data-tab="activity" onclick="switchTab('activity')">Activity</button>
+            <button class="tab" data-tab="pullrequests" onclick="switchTab('pullrequests')">Pull Requests</button>
+            <button class="tab" data-tab="issues" onclick="switchTab('issues')">Issues</button>
+            <button class="tab" data-tab="releases" onclick="switchTab('releases')">Releases</button>
+            <button class="tab" data-tab="forks" onclick="switchTab('forks')">Forks</button>
+            <button class="tab" data-tab="dictionary" onclick="switchTab('dictionary')" id="tab-dictionary">Data Dictionary</button>
+        </div>
+
+        <!-- Export Bar (inline, below tabs) -->
+        <div id="export-bar" class="export-bar hidden">
+            <span class="export-label">Export:</span>
+            <button class="btn btn-accent btn-sm" onclick="exportFullJSON()">Full JSON</button>
+            <button class="btn btn-accent btn-sm" onclick="exportMarkdown()">Markdown Report</button>
+            <button class="btn btn-accent btn-sm" onclick="exportHTML()">HTML Report</button>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="tab-content"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state">
+            <div class="empty-icon">&#127760;</div>
+            <h2>Analyze any GitHub repository</h2>
+            <p>Get a full breakdown: overview, file structure, dependencies, contributors, commit activity, and auto-extracted data dictionary.</p>
+            <div class="feature-grid">
+                <div class="feature-item"><span>&#128202;</span> Repo Stats</div>
+                <div class="feature-item"><span>&#128193;</span> File Tree</div>
+                <div class="feature-item"><span>&#128230;</span> Dependencies</div>
+                <div class="feature-item"><span>&#128101;</span> Contributors</div>
+                <div class="feature-item"><span>&#128200;</span> Commit Activity</div>
+                <div class="feature-item"><span>&#128218;</span> Data Dictionary</div>
+            </div>
+        </div>
+
+        <!-- Go to Top / Bottom -->
+        <div class="scroll-nav">
+            <button class="scroll-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to top">&#8593;</button>
+            <button class="scroll-btn" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})" title="Go to bottom">&#8595;</button>
+        </div>
+    </div>
+
+    <script src="./parsers.js"></script>
+    <script src="./analyzer.js"></script>
+    <script src="./renderer.js"></script>
+</body>
+</html>
