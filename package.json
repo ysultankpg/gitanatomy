@@ -1,0 +1,31 @@
+{
+  "name": "gitanatomy",
+  "version": "1.0.0",
+  "description": "Dissect any GitHub repository — structure, health, data dictionary, and more.",
+  "main": "index.html",
+  "scripts": {
+    "start": "open index.html",
+    "lint": "echo 'No linter configured — pure vanilla JS'",
+    "test": "echo 'Open index.html and test with sample repos'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ysultankpg/gitanatomy.git"
+  },
+  "keywords": [
+    "github",
+    "repository",
+    "analyzer",
+    "data-dictionary",
+    "schema",
+    "sql-parser",
+    "health-score",
+    "code-insights"
+  ],
+  "author": "Yousuf Sultan",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/ysultankpg/gitanatomy/issues"
+  },
+  "homepage": "https://ysultankpg.github.io/gitanatomy/"
+}
