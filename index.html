@@ -63,18 +63,93 @@
         <!-- Tab Content -->
         <div id="tab-content"></div>
 
-        <!-- Empty State -->
+        <!-- Empty State / Home Screen -->
         <div id="empty-state" class="empty-state">
-            <div class="empty-icon">&#127760;</div>
-            <h2>Analyze any GitHub repository</h2>
-            <p>Get a full breakdown: overview, file structure, dependencies, contributors, commit activity, and auto-extracted data dictionary.</p>
+            <div class="hero-section">
+                <div class="empty-icon">&#129516;</div>
+                <h2>Dissect any GitHub repository in seconds</h2>
+                <p class="hero-desc">Paste a URL — get a full anatomical breakdown. Works with <strong>github.com</strong>, <strong>GitHub Enterprise</strong>, and any corporate instance.</p>
+            </div>
+
             <div class="feature-grid">
-                <div class="feature-item"><span>&#128202;</span> Repo Stats</div>
-                <div class="feature-item"><span>&#128193;</span> File Tree</div>
-                <div class="feature-item"><span>&#128230;</span> Dependencies</div>
-                <div class="feature-item"><span>&#128101;</span> Contributors</div>
-                <div class="feature-item"><span>&#128200;</span> Commit Activity</div>
-                <div class="feature-item"><span>&#128218;</span> Data Dictionary</div>
+                <div class="feature-item">
+                    <span>&#128202;</span>
+                    <h4>Repository Overview</h4>
+                    <p>Stars, forks, language breakdown, license, and key metadata at a glance.</p>
+                </div>
+                <div class="feature-item">
+                    <span>&#128193;</span>
+                    <h4>File Structure</h4>
+                    <p>Interactive file tree with size indicators, folder drill-down, and path search.</p>
+                </div>
+                <div class="feature-item">
+                    <span>&#129657;</span>
+                    <h4>Health Score</h4>
+                    <p>11-point scoring: README, LICENSE, CI/CD, tests, docs, releases, and more.</p>
+                </div>
+                <div class="feature-item">
+                    <span>&#128218;</span>
+                    <h4>Data Dictionary</h4>
+                    <p>Auto-extracted schema from SQL, Prisma, and TypeORM — columns, types, and sources.</p>
+                </div>
+                <div class="feature-item">
+                    <span>&#128101;</span>
+                    <h4>Contributors</h4>
+                    <p>Top contributors ranked by commits with avatars and contribution percentages.</p>
+                </div>
+                <div class="feature-item">
+                    <span>&#128200;</span>
+                    <h4>Activity & PRs</h4>
+                    <p>Recent commits, open/closed pull requests, issues, and release history.</p>
+                </div>
+            </div>
+
+            <div class="supported-section">
+                <h3>Supported Platforms</h3>
+                <div class="platform-pills">
+                    <span class="pill">github.com</span>
+                    <span class="pill">GitHub Enterprise</span>
+                    <span class="pill">github.pie.apple.com</span>
+                    <span class="pill">github.geo.apple.com</span>
+                    <span class="pill">Any GHE instance</span>
+                </div>
+            </div>
+
+            <div class="supported-section">
+                <h3>Data Dictionary Parsers</h3>
+                <div class="platform-pills">
+                    <span class="pill pill-accent">SQL DDL (CREATE TABLE)</span>
+                    <span class="pill pill-accent">CTAS with CTEs</span>
+                    <span class="pill pill-accent">Prisma Schema</span>
+                    <span class="pill pill-accent">TypeORM Entities</span>
+                    <span class="pill pill-accent">SQLAlchemy Models</span>
+                </div>
+            </div>
+
+            <div class="export-section">
+                <h3>Export Formats</h3>
+                <div class="platform-pills">
+                    <span class="pill pill-success">JSON</span>
+                    <span class="pill pill-success">CSV</span>
+                    <span class="pill pill-success">Markdown</span>
+                    <span class="pill pill-success">DDL (SQL)</span>
+                    <span class="pill pill-success">HTML Report</span>
+                </div>
+            </div>
+
+            <div class="how-it-works">
+                <h3>How It Works</h3>
+                <div class="steps-row">
+                    <div class="step"><span class="step-num">1</span><p>Paste any GitHub repo URL</p></div>
+                    <div class="step-arrow">&#8594;</div>
+                    <div class="step"><span class="step-num">2</span><p>Add a token (optional for public repos)</p></div>
+                    <div class="step-arrow">&#8594;</div>
+                    <div class="step"><span class="step-num">3</span><p>Click Analyze — get full breakdown</p></div>
+                </div>
+            </div>
+
+            <div class="footer-note">
+                <p>Zero dependencies &middot; No backend required &middot; 100% client-side &middot; Your token never leaves the browser</p>
             </div>
         </div>
 
