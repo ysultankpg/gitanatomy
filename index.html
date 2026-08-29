@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com https://*.apple.com; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data:;">
     <title>GitAnatomy - GitHub Repository Analyzer</title>
     <link rel="stylesheet" href="./style.css">
 </head>
@@ -21,13 +22,14 @@
         <div class="input-section">
             <div class="input-row">
                 <input type="text" id="repo-url" placeholder="https://github.com/owner/repo or any GitHub Enterprise URL" class="repo-input">
-                <input type="password" id="gh-token" placeholder="Token (optional for public)" class="token-input">
+                <input type="password" id="gh-token" autocomplete="off" placeholder="Token (optional for public)" class="token-input">
                 <button class="btn btn-primary btn-lg" onclick="analyzeRepo()" id="fetch-btn">
                     <span id="fetch-text">Analyze</span>
                     <span id="fetch-spinner" class="spinner hidden"></span>
                 </button>
             </div>
             <p class="input-hint">Works with github.com, GitHub Enterprise, and any corporate GitHub instance. Token needed for private repos.</p>
+            <p class="input-hint" style="opacity:0.7; font-size:0.8em;">Tip: Use a fine-grained Personal Access Token with read-only permissions, scoped to specific repos, and a short expiry (7–30 days).</p>
         </div>
 
         <!-- Progress -->

@@ -185,6 +185,7 @@ async function analyzeRepo() {
         else if (msg.includes('404')) msg = 'Repository not found (404). Check the URL, or add a token if it is private.';
         setProgress(0, msg);
     } finally {
+        document.getElementById('gh-token').value = '';
         btn.disabled = false;
         document.getElementById('fetch-spinner').classList.add('hidden');
         document.getElementById('fetch-text').textContent = 'Analyze';
